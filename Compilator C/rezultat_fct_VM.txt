@@ -1,0 +1,72 @@
+
+f(2.0);
+
+void f(double n)
+{
+    double i=0.0;
+    while(i<n)
+    {
+        put_d(i);
+        i=i+0.5;
+    }
+}
+
+0x55c3d52f8e90/0        PUSH.f  2.000000
+0x55c3d52f9270/1        CALL    0x55c3d52f92b0
+0x55c3d52f92b0/2        ENTER   1
+0x55c3d52f92d0/4        PUSH.f  0.000000
+0x55c3d52f92f0/5        FPSTORE 1       // i:0, f:0
+0x55c3d52f9310/4        FPLOAD  1       // i:0, f:0
+0x55c3d52f9330/5        FPLOAD  -2      // i:0, f:2
+0x55c3d52f9350/6        LESS.f  // 0<2 -> 1
+0x55c3d52f9370/5        JF      0x55c3d52f9470  // 1
+0x55c3d52f9390/4        FPLOAD  1       // i:0, f:0
+0x55c3d52f93b0/5        CALL_EXT        0x55c3c9c2fc48
+=> 0
+0x55c3d52f93d0/4        FPLOAD  1       // i:0, f:0
+0x55c3d52f93f0/5        PUSH.f  0.500000
+0x55c3d52f9410/6        ADD.f   // 0+0.5 -> 0.5
+0x55c3d52f9430/5        FPSTORE 1       // i:0, f:0.5
+0x55c3d52f9450/4        JMP     0x55c3d52f9310
+0x55c3d52f9310/4        FPLOAD  1       // i:0, f:0.5
+0x55c3d52f9330/5        FPLOAD  -2      // i:0, f:2
+0x55c3d52f9350/6        LESS.f  // 0.5<2 -> 1
+0x55c3d52f9370/5        JF      0x55c3d52f9470  // 1
+0x55c3d52f9390/4        FPLOAD  1       // i:0, f:0.5
+0x55c3d52f93b0/5        CALL_EXT        0x55c3c9c2fc48
+=> 0.5
+0x55c3d52f93d0/4        FPLOAD  1       // i:0, f:0.5
+0x55c3d52f93f0/5        PUSH.f  0.500000
+0x55c3d52f9410/6        ADD.f   // 0.5+0.5 -> 1
+0x55c3d52f9430/5        FPSTORE 1       // i:0, f:1
+0x55c3d52f9450/4        JMP     0x55c3d52f9310
+0x55c3d52f9310/4        FPLOAD  1       // i:0, f:1
+0x55c3d52f9330/5        FPLOAD  -2      // i:0, f:2
+0x55c3d52f9350/6        LESS.f  // 1<2 -> 1
+0x55c3d52f9370/5        JF      0x55c3d52f9470  // 1
+0x55c3d52f9390/4        FPLOAD  1       // i:0, f:1
+0x55c3d52f93b0/5        CALL_EXT        0x55c3c9c2fc48
+=> 1
+0x55c3d52f93d0/4        FPLOAD  1       // i:0, f:1
+0x55c3d52f93f0/5        PUSH.f  0.500000
+0x55c3d52f9410/6        ADD.f   // 1+0.5 -> 1.5
+0x55c3d52f9430/5        FPSTORE 1       // i:0, f:1.5
+0x55c3d52f9450/4        JMP     0x55c3d52f9310
+0x55c3d52f9310/4        FPLOAD  1       // i:0, f:1.5
+0x55c3d52f9330/5        FPLOAD  -2      // i:0, f:2
+0x55c3d52f9350/6        LESS.f  // 1.5<2 -> 1
+0x55c3d52f9370/5        JF      0x55c3d52f9470  // 1
+0x55c3d52f9390/4        FPLOAD  1       // i:0, f:1.5
+0x55c3d52f93b0/5        CALL_EXT        0x55c3c9c2fc48
+=> 1.5
+0x55c3d52f93d0/4        FPLOAD  1       // i:0, f:1.5
+0x55c3d52f93f0/5        PUSH.f  0.500000
+0x55c3d52f9410/6        ADD.f   // 1.5+0.5 -> 2
+0x55c3d52f9430/5        FPSTORE 1       // i:0, f:2
+0x55c3d52f9450/4        JMP     0x55c3d52f9310
+0x55c3d52f9310/4        FPLOAD  1       // i:0, f:2
+0x55c3d52f9330/5        FPLOAD  -2      // i:0, f:2
+0x55c3d52f9350/6        LESS.f  // 2<2 -> 0
+0x55c3d52f9370/5        JF      0x55c3d52f9470  // 0
+0x55c3d52f9470/4        RET_VOID        1
+0x55c3d52f9290/0        HALT

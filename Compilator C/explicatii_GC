@@ -1,0 +1,210 @@
+OP_HALT
+- Oprește execuția mașinii virtuale.
+- În generarea de cod este pus după CALL main, ca programul să se oprească după terminarea funcției main.
+
+OP_PUSH_I
+- Pune pe stivă o valoare de tip int.
+- Este generat pentru constante întregi, de exemplu 1, 2, 3, 5.
+- Exemplu: PUSH.i 3 pune valoarea 3 pe stivă.
+
+OP_PUSH_F
+- Pune pe stivă o valoare de tip double.
+- Este generat pentru constante reale, de exemplu 4.9.
+- Exemplu: PUSH.f 4.9 pune valoarea 4.9 pe stivă.
+
+OP_CALL
+- Apelează o funcție definită în programul AtomC.
+- Pune pe stivă adresa de revenire și sare la prima instrucțiune a funcției apelate.
+- Exemplu: CALL fact apelează funcția fact.
+
+OP_CALL_EXT
+- Apelează o funcție externă implementată în mașina virtuală.
+- Este folosit pentru funcții precum put_i sau put_d.
+- Exemplu: CALL_EXT put_i afișează valoarea aflată pe stivă.
+
+OP_ENTER
+- Creează cadrul funcției pe stivă.
+- Salvează vechiul FP și rezervă spațiu pentru variabilele locale.
+- Exemplu: ENTER 2 înseamnă că funcția are două variabile locale.
+
+OP_RET
+- Iese dintr-o funcție care returnează o valoare.
+- Ia valoarea returnată, restaurează IP și FP, elimină cadrul funcției și pune valoarea returnată pe stivă pentru apelant.
+- Exemplu: RET 1 înseamnă că funcția returnează o valoare și are un parametru de eliminat de pe stivă.
+
+OP_RET_VOID
+- Iese dintr-o funcție void, adică o funcție care nu returnează valoare.
+- Restaurează IP și FP și elimină cadrul funcției de pe stivă.
+- Exemplu: RET_VOID 0 apare la finalul funcției main, care nu are parametri.
+
+OP_CONV_I_F
+- Convertește valoarea din vârful stivei din int în double.
+- Este folosit când o valoare întreagă trebuie folosită într-un context de double.
+- Exemplu: int 3 devine double 3.0.
+
+OP_CONV_F_I
+- Convertește valoarea din vârful stivei din double în int.
+- Este folosit când o valoare double trebuie transmisă unde se cere int.
+- Exemplu: put_i(4.9) generează CONV.f.i, iar 4.9 devine 4.
+
+OP_JMP
+- Face un salt necondiționat la o altă instrucțiune.
+- Este folosit mai ales la while, pentru a reveni la verificarea condiției.
+- Exemplu: după corpul buclei, JMP sare înapoi la condiția while.
+
+OP_JF
+- Jump if false: sare la o altă instrucțiune dacă valoarea de pe stivă este 0.
+- Este folosit pentru if și while.
+- Exemplu: dacă i < 5 produce 0, JF sare după while.
+
+OP_JT
+- Jump if true: sare la o altă instrucțiune dacă valoarea de pe stivă este diferită de 0.
+- Poate fi folosit pentru expresii logice sau optimizări, deși în testul de generare de cod se folosește mai ales JF.
+
+OP_FPLOAD
+- Încarcă pe stivă valoarea unei variabile aflate relativ la FP.
+- A fost folosit în etapa de VM pentru teste scrise manual.
+- În generarea de cod nouă este înlocuit, în principal, de combinația FPADDR + LOAD.
+
+OP_FPSTORE
+- Stochează o valoare de pe stivă într-o variabilă aflată relativ la FP.
+- A fost folosit în etapa de VM pentru teste scrise manual.
+- În generarea de cod nouă este înlocuit, în principal, de combinația FPADDR + STORE.
+
+OP_ADDR
+- Pune pe stivă adresa unei variabile globale.
+- Este folosit când identificatorul este o variabilă globală.
+- Pentru variabile locale și parametri se folosește OP_FPADDR_I sau OP_FPADDR_F.
+
+OP_FPADDR_I
+- Pune pe stivă adresa unei variabile locale sau a unui parametru de tip int, relativ la FP.
+- Nu pune valoarea variabilei, ci adresa ei.
+- Exemplu: FPADDR.i 1 pune adresa variabilei locale r, iar FPADDR.i -2 pune adresa parametrului n.
+
+OP_FPADDR_F
+- Pune pe stivă adresa unei variabile locale sau a unui parametru de tip double, relativ la FP.
+- Nu pune valoarea variabilei, ci adresa ei.
+- Este varianta pentru double a lui OP_FPADDR_I.
+
+OP_LOAD_I
+- Ia de pe stivă o adresă și pune în loc valoarea int aflată la acea adresă.
+- Este folosit când avem nevoie de valoarea unei variabile, nu de adresa ei.
+- Exemplu: pentru i + 1 se generează FPADDR.i i, apoi LOAD.i.
+
+OP_LOAD_F
+- Ia de pe stivă o adresă și pune în loc valoarea double aflată la acea adresă.
+- Este folosit când avem nevoie de valoarea unei variabile double.
+- Este varianta pentru double a lui OP_LOAD_I.
+
+OP_STORE_I
+- Ia de pe stivă o valoare int și o adresă, apoi scrie valoarea la acea adresă.
+- Este folosit la atribuiri cu variabile int.
+- Exemplu: i = 2 generează FPADDR.i i, PUSH.i 2, STORE.i.
+
+OP_STORE_F
+- Ia de pe stivă o valoare double și o adresă, apoi scrie valoarea la acea adresă.
+- Este folosit la atribuiri cu variabile double.
+- Este varianta pentru double a lui OP_STORE_I.
+
+OP_ADD_I
+- Scoate două valori int de pe stivă, le adună și pune rezultatul pe stivă.
+- Este folosit pentru operația + între valori int.
+- Exemplu: i + 1 generează ADD.i.
+
+OP_ADD_F
+- Scoate două valori double de pe stivă, le adună și pune rezultatul pe stivă.
+- Este folosit pentru operația + între valori double.
+- Este varianta pentru double a lui OP_ADD_I.
+
+OP_SUB_I
+- Scoate două valori int de pe stivă, le scade și pune rezultatul pe stivă.
+- Este folosit pentru operația - între valori int.
+- Exemplu: n - 1 generează SUB.i.
+
+OP_SUB_F
+- Scoate două valori double de pe stivă, le scade și pune rezultatul pe stivă.
+- Este folosit pentru operația - între valori double.
+- Este varianta pentru double a lui OP_SUB_I.
+
+OP_MUL_I
+- Scoate două valori int de pe stivă, le înmulțește și pune rezultatul pe stivă.
+- Este folosit pentru operația * între valori int.
+- Exemplu: r * i generează MUL.i.
+
+OP_MUL_F
+- Scoate două valori double de pe stivă, le înmulțește și pune rezultatul pe stivă.
+- Este folosit pentru operația * între valori double.
+- Este varianta pentru double a lui OP_MUL_I.
+
+OP_DIV_I
+- Scoate două valori int de pe stivă, le împarte și pune rezultatul pe stivă.
+- Este folosit pentru operația / între valori int.
+- Exemplu: 10 / 2 generează DIV.i.
+
+OP_DIV_F
+- Scoate două valori double de pe stivă, le împarte și pune rezultatul pe stivă.
+- Este folosit pentru operația / între valori double.
+- Este varianta pentru double a lui OP_DIV_I.
+
+OP_LESS_I
+- Scoate două valori int de pe stivă, le compară cu operatorul < și pune rezultatul pe stivă.
+- Rezultatul este 1 dacă relația este adevărată și 0 dacă este falsă.
+- Exemplu: i < 5 generează LESS.i.
+
+OP_LESS_F
+- Scoate două valori double de pe stivă, le compară cu operatorul < și pune rezultatul pe stivă.
+- Rezultatul este 1 dacă relația este adevărată și 0 dacă este falsă.
+- Este varianta pentru double a lui OP_LESS_I.
+
+OP_DROP
+- Scoate de pe stivă o valoare care nu mai este necesară.
+- Este folosit după expresii terminate cu ; care lasă un rezultat pe stivă.
+- Exemplu: după i = i + 1; se generează DROP, deoarece valoarea atribuirii nu mai este folosită.
+
+OP_NOP
+- Nu execută nicio operație.
+- Este folosit ca punct de destinație pentru salturi.
+- Exemplu: JF sare la un NOP aflat după corpul unui if sau după corpul unui while.
+
+
+Cadrul funcției main
+
+ret[-1]   oldFP[0]   r[1]   i[2]
+
+Explicație:
+
+ret[-1]
+- Adresa de revenire salvată de OP_CALL.
+- După ce main se termină, execuția revine aici, adică la OP_HALT.
+
+oldFP[0]
+- Vechiul FP, salvat de OP_ENTER.
+- Este folosit pentru restaurarea cadrului anterior.
+
+r[1]
+- Prima variabilă locală din main.
+- Este accesată prin FPADDR.i 1.
+
+i[2]
+- A doua variabilă locală din main.
+- Este accesată prin FPADDR.i 2.
+
+
+Cadrul funcției fact:
+
+n[-2]   ret[-1]   oldFP[0]
+
+Explicație:
+
+n[-2]
+- Parametrul primit de funcție.
+- Pentru fact(3), aici este valoarea 3.
+- Pentru fact(2), aici este valoarea 2.
+
+ret[-1]
+- Adresa de revenire salvată de OP_CALL.
+- După ce fact termină, execuția revine la apelant.
+
+oldFP[0]
+- Vechiul FP, salvat de OP_ENTER.
+- Este restaurat la ieșirea din funcție.
